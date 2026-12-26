@@ -51,7 +51,7 @@ export default function SignUp() {
         return;
       }
 
-      router.push("/dashboard");
+      router.push("/sign-in");
     } catch (err) {
       setError("An unexpected error occurred");
     } finally {
