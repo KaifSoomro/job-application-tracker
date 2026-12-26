@@ -3,8 +3,9 @@ import { NextRequest, NextResponse } from "next/server";
 import jwt from "jsonwebtoken";
 
 import connectDB from "@/lib/db";
-import User from "@/models/User";
+import { User } from "@/models/index";
 import bcrypt from "bcryptjs";
+import { initializeUserBoard } from "@/lib/init-user-board";
 
 export async function POST(req: NextRequest) {
   try {
@@ -87,6 +88,8 @@ export async function POST(req: NextRequest) {
       maxAge: 60 * 60 * 24 * 7,
       path: "/",
     });
+
+    await initializeUserBoard(existingUser._id);
 
     return response;
   } catch (err) {
