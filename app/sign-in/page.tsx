@@ -16,46 +16,47 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 
 export default function SignIn() {
-    const [email, setEmail] = useState("");
-    const [password, setPassword] = useState("");
-  
-    const [error, setError] = useState("");
-    const [loading, setLoading] = useState(false);
-  
-    const router = useRouter();
-  
-    async function signOut(e: React.FormEvent) {
-      e.preventDefault();
-  
-      setError("");
-      setLoading(true);
-  
-      try {
-        const response = await fetch("/api/auth/sign-in", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            email,
-            password,
-          }),
-        });
-  
-        const data = await response.json();
-  
-        if (!response.ok) {
-          setError(data.message);
-          return;
-        }
-  
-        router.push("/dashboard");
-      } catch (err) {
-        setError("An unexpected error occurred");
-      } finally {
-        setLoading(false);
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
+
+  const router = useRouter();
+
+  async function signOut(e: React.FormEvent) {
+    e.preventDefault();
+
+    setError("");
+    setLoading(true);
+
+    try {
+      const response = await fetch("/api/auth/sign-in", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          email,
+          password,
+        }),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        setError(data.message);
+        return;
       }
+      
+      router.push("/dashboard");
+      router.refresh();
+    } catch (err) {
+      setError("An unexpected error occurred");
+    } finally {
+      setLoading(false);
     }
+  }
   return (
     <div className="flex min-h-[calc(100vh-4rem)] items-center justify-center bg-white p-4">
       <Card className="w-full max-w-md border-gray-200 shadow-lg">
