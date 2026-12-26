@@ -15,7 +15,6 @@ import Logout from "./Logout";
 
 export default async function Navbar() {
   const user = await getUser();
-
   return (
     <nav className="border-b border-gra-200 bg-white">
       <div className="container mx-auto flex h-16 items-center px-4 justify-between">
@@ -39,19 +38,19 @@ export default async function Navbar() {
               </Link>
               <DropdownMenu>
                 <DropdownMenuTrigger>
-                  <Avatar className="cursor-pointer">
+                  <Avatar className="cursor-pointer h-8 w-8">
                     <AvatarFallback className="bg-primary text-white">
                       {user?.name[0].toUpperCase()}
                     </AvatarFallback>
                   </Avatar>
                 </DropdownMenuTrigger>
 
-                <DropdownMenuContent>
+                <DropdownMenuContent className="w-56" align="end">
                   <DropdownMenuGroup>
-                    <DropdownMenuLabel>
-                      <div>
-                        <p>{user?.name}</p>
-                        <p>{user?.email}</p>
+                    <DropdownMenuLabel className="font-normal">
+                      <div className="flex flex-col space-y-1">
+                        <p className="text-sm font-medium leading-none">{user?.name}</p>
+                        <p className="text-xs leading-none text-muted-foreground">{user?.email}</p>
                       </div>
                     </DropdownMenuLabel>
                     <Logout />

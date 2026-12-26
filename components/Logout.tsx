@@ -12,9 +12,13 @@ export default function Logout() {
     });
 
     if (response.ok) {
-      router.push("/");
+      router.push("/sign-in");
       router.refresh();
     }
   }
-  return <DropdownMenuItem onClick={signOut}>Log Out</DropdownMenuItem>;
+  return (
+    <DropdownMenuItem className="py-2" onClick={signOut}>
+      Log Out
+    </DropdownMenuItem>
+  );
 }
