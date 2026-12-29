@@ -16,7 +16,6 @@ import { Input } from "./ui/input";
 import { Textarea } from "./ui/textarea";
 import { useState } from "react";
 import { createJobApplication } from "@/lib/actions/job-application";
-import { INITIAL_OVERLAY_STATE } from "next/dist/next-devtools/dev-overlay/shared";
 
 const INITIAL_FORM_DATA = {
     company: "",

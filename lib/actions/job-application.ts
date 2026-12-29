@@ -1,6 +1,6 @@
 "use server";
 
-import { Board, Column, JobApplication } from "@/models";
+import { Board, Column, JobApplications } from "@/models";
 import connectDB from "../db";
 import getUser from "../getUser";
 
@@ -61,12 +61,12 @@ export async function createJobApplication(data: JobApplicationData) {
     return { error: "Column not found" };
   }
 
-  const maxOrder = (await JobApplication.findOne({ columnId })
+  const maxOrder = (await JobApplications.findOne({ columnId })
     .sort({ order: -1 })
     .select("order")
     .lean()) as { order: number } | null;
 
-  const jobApplication = await JobApplication.create({
+  const jobApplication = await JobApplications.create({
     company,
     position,
     location,

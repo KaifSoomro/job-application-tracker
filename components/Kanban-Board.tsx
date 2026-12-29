@@ -18,7 +18,6 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "./ui/dropdown-menu";
-import { Button } from "./ui/button";
 import CreateJobApplicationDialog from "./Create-Job-Dialog";
 
 interface KanbanBoardProps {
@@ -100,6 +99,9 @@ function DroppableColumn({
 
 export default function KanbanBoard({ board, userId }: KanbanBoardProps) {
   const columns = board.columns;
+
+  console.log(columns);
+  
   return (
     <>
       <div>

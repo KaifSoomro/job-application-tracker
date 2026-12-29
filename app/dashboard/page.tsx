@@ -2,16 +2,28 @@ import KanbanBoard from "@/components/Kanban-Board";
 import connectDB from "@/lib/db";
 import getUser from "@/lib/getUser";
 import { Board } from "@/models";
+import { redirect } from "next/navigation";
+
+export const instant = false;
 
 export default async function Dashboard() {
   const user = await getUser();
+
+  if(!user){
+    redirect("/sign-in");
+  }
 
   await connectDB();
 
   const board = await Board.findOne({
     userId: user._id,
     name: "Job Hunt",
-  }).populate("columns");
+  }).populate({
+    path: "columns",
+    populate: {
+      path: "jobApplications",
+    },
+  });
 
   console.log(board);
 
