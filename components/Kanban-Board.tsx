@@ -93,7 +93,7 @@ function DroppableColumn({
         </div>
       </CardHeader>
 
-      <CardContent className="space-y-2 pt-4 bg-gray-50/50 min-h-100 rounded-b-lg">
+      <CardContent className="space-y-2 p-4 bg-gray-50/50 min-h-100 rounded-b-lg">
         {sortedJobs.map((job, key) => (
           <SortableJobCard
             key={key}
