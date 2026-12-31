@@ -1,4 +1,4 @@
-import { Schema } from "mongoose";
+import mongoose, { Schema } from "mongoose";
 
 import { Board, Column } from "@/models";
 import connectDB from "./db";
@@ -26,7 +26,7 @@ const DEFAULT_COLUMNS = [
   },
 ];
 
-export async function initializeUserBoard(userId: Schema.Types.ObjectId) {
+export async function initializeUserBoard(userId: mongoose.Types.ObjectId) {
   try {
     await connectDB();
 
